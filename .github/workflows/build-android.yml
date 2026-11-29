@@ -114,12 +114,13 @@ jobs:
 
       - name: Configure Gradle signing
         run: |
-          cat << 'EOF' >> android/app/build.gradle
+          VCODE=$((GITHUB_RUN_NUMBER + 20))
+          cat << EOF >> android/app/build.gradle
 
           android {
               defaultConfig {
-                  versionCode 2
-                  versionName "1.0.1"
+                  versionCode ${VCODE}
+                  versionName "1.0.${GITHUB_RUN_NUMBER}"
               }
               signingConfigs {
                   release {
