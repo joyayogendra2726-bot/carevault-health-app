@@ -46,13 +46,13 @@ jobs:
           npx cap sync android
           test -f android/app/src/main/assets/public/index.html || (echo "ERROR: public/index.html missing after cap sync!" && exit 1)
 
-      - name: Configure SDK versions (API 35 & minSdk 24)
+      - name: Configure SDK versions (API 36 & minSdk 24)
         run: |
           cat << 'EOF' > android/variables.gradle
           ext {
               minSdkVersion = 24
-              compileSdkVersion = 35
-              targetSdkVersion = 35
+              compileSdkVersion = 36
+              targetSdkVersion = 36
               androidxActivityVersion = '1.9.2'
               androidxAppCompatVersion = '1.7.0'
               androidxCoordinatorLayoutVersion = '1.2.0'
@@ -77,7 +77,6 @@ jobs:
               '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
               '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />',
               '<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />',
-              '<uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />',
               '<uses-permission android:name="com.android.vending.BILLING" />',
               '<uses-permission android:name="android.permission.VIBRATE" />',
               '<uses-permission android:name="android.permission.WAKE_LOCK" />',
@@ -118,6 +117,10 @@ jobs:
           cat << 'EOF' >> android/app/build.gradle
 
           android {
+              defaultConfig {
+                  versionCode 2
+                  versionName "1.0.1"
+              }
               signingConfigs {
                   release {
                       storeFile file("release-key.jks")
